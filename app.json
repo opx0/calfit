@@ -6,9 +6,11 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "calfit",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F6F0E6",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.anonymous.calfit"
     },
     "android": {
       "adaptiveIcon": {
@@ -25,18 +27,56 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "headers": {
+            "Cross-Origin-Embedder-Policy": "credentialless",
+            "Cross-Origin-Opener-Policy": "same-origin"
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#F6F0E6",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
       ],
+      [
+        "expo-status-bar",
+        {
+          "hidden": false,
+          "style": "dark"
+        }
+      ],
       "expo-sqlite",
-      "expo-secure-store",
-      "expo-image"
+      "expo-image",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Calfit uses your microphone to log a meal by voice."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Calfit uses your camera to understand your meal photo.",
+          "photosPermission": "Choose a meal photo for nutrition estimates.",
+          "microphonePermission": "Calfit uses your microphone to log a meal by voice."
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            { "name": "DailyGlance", "displayName": "Daily nutrition", "description": "Calories left and protein at a glance", "ios": { "supportedFamilies": ["systemSmall", "systemMedium", "accessoryRectangular"] }, "android": { "targetCellWidth": 2, "targetCellHeight": 2 } },
+            { "name": "QuickCapture", "displayName": "Log a meal", "description": "Open Calfit to log a meal by photo, voice, or text", "ios": { "supportedFamilies": ["systemSmall", "systemMedium"] }, "android": { "targetCellWidth": 2, "targetCellHeight": 1 } }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
